@@ -1,0 +1,34 @@
+[workspace]
+members = ["core"]
+# The interface is a workspace of its own, so the core builds and tests without
+# fetching Rune
+exclude = ["app", "vendor"]
+resolver = "2"
+
+[workspace.package]
+version = "1.14.0"
+authors = ["Adit Tanu"]
+license = "MIT"
+repository = "https://github.com/adittanu/liteterm"
+edition = "2021"
+
+[patch.crates-io]
+# Local fork: ConPTY passthrough (see vendor/.../psuedocon.rs).
+portable-pty = { path = "vendor/portable-pty" }
+
+# No `panic = "abort"`: with it a panic anywhere — a russh parse error on one
+# odd server, a bad import — killed every open session at once with no message
+# (the release build has no console). Unwinding keeps a panic inside the task
+# that hit it, and applog.rs records it.
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+
+# Argon2 is meant to be slow, but unoptimized it is slow enough that unlocking
+# the vault in a debug build (or a test) takes many seconds instead of one.
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3

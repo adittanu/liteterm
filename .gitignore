@@ -1,11 +1,12 @@
-# Frontend
+# The landing page
 node_modules/
 dist/
 *.local
 
-# Tauri / Rust
-src-tauri/target/
-src-tauri/gen/schemas/
+# Rust
+/target/
+/app/target/
+/app/installers/
 
 # Editor
 .vscode/

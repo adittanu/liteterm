@@ -7,10 +7,8 @@
 [![Latest release](https://img.shields.io/github/v/release/adittanu/liteterm?style=for-the-badge&label=release&color=2f6fec)](https://github.com/adittanu/liteterm/releases/latest)
 ![Windows, macOS, Linux](https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-151a22?style=for-the-badge)
 <br>
-![Tauri 2](https://img.shields.io/badge/Tauri-2-24C8DB?style=for-the-badge&logo=tauri&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-black?style=for-the-badge&logo=rust&logoColor=white)
-![Vue 3](https://img.shields.io/badge/Vue-3-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white)
-![xterm.js](https://img.shields.io/badge/xterm.js-151a22?style=for-the-badge)
+![Rune](https://img.shields.io/badge/Rune-151a22?style=for-the-badge)
 
 ### [Download](https://github.com/adittanu/liteterm/releases/latest) · [Website](https://liteterm.kreat.id/) · [Features](#features) · [Limits](#what-it-doesnt-do-yet) · [Development](#development)
 
@@ -44,7 +42,7 @@
     <td><b>Needs</b></td>
     <td>Windows 10 or later</td>
     <td>macOS 11 or later</td>
-    <td>WebKitGTK 4.1, such as Ubuntu 22.04 or later</td>
+    <td>glibc 2.35 or later, such as Ubuntu 22.04, on X11 or Wayland</td>
   </tr>
   <tr>
     <td><b>Passwords</b></td>
@@ -98,7 +96,7 @@
 
 **Work**
 
-- **Terminal** tabs on xterm.js, with find (match case, regex) on <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>F</kbd>.
+- **Terminal** tabs, with find (match case, regex) on <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>F</kbd>.
 - **Split a tab** into two panes: right with <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>D</kbd>, down with <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>E</kbd>.
 - **Suggestions** in grey from the host's own shell history; <kbd>→</kbd> takes one.
 - **Notices** when a long command finishes or a program rings the bell in a tab you aren't looking at, and the computer stays awake while a command runs.
@@ -161,12 +159,12 @@ A team holds up to 50 members and 5,000 items, and an account owns up to 20 team
 
 ## How it is built
 
-One small native app: a Rust core and the web view your system already has, so there is no browser to bundle. The Windows installer is about 4 MB.
+One native program: a Rust core and an interface that draws its own window, with no browser inside it and none needed from your system. The Windows installer is about 16 MB.
 
 ```mermaid
 flowchart LR
-    UI["Interface<br/>Vue 3 · xterm.js · TipTap<br/>in the system web view"]
-    Core["Rust core<br/>Tauri 2"]
+    UI["Interface<br/>Rune, drawn on the GPU"]
+    Core["Rust core"]
     SSH["SSH<br/>russh: sessions, SFTP,<br/>forwards, jump hosts"]
     DB[("SQLite, WAL<br/>hosts · notes · snippets")]
     Keys[("OS keyring<br/>Credential Manager · Keychain<br/>Secret Service")]
@@ -208,32 +206,33 @@ Better to read this before you install than to find out after.
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org) 22 or later and [pnpm](https://pnpm.io) 10
 - [Rust](https://rustup.rs), stable
-- The [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/) for your system. On Linux that is:
-
-  ```bash
-  sudo apt-get install libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev \
-    patchelf libxdo-dev libssl-dev libdbus-1-dev pkg-config
-  ```
+- On Linux: `sudo apt-get install libdbus-1-dev pkg-config`
 
 ### Run
 
 ```bash
-pnpm install
-pnpm tauri dev
+cd app && cargo run
 ```
 
 ### Check
 
 ```bash
-pnpm build                      # type-checks (vue-tsc) and builds the frontend
-cd src-tauri && cargo test      # Rust tests
+cargo test                                    # the core: SSH, storage, sync (from the top folder)
+cd app && cargo test --features fixtures      # the interface, driven without a window
 ```
+
+`fixtures` fills the app with sample data and names its screens, so one can be drawn to a picture without a server or a window:
+
+```bash
+cargo run --features fixtures -- --scene hosts-grid --size 1200x760 --scale 2 --snap hosts.png
+```
+
+The sample data is in [`app/samples/`](app/samples/).
 
 ### Release
 
-Bump the version in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`, then push a tag that matches it:
+Bump the version in `app/Cargo.toml` and in the top `Cargo.toml` (the core's), then push a tag that matches it:
 
 ```bash
 git tag v1.9.0 && git push origin v1.9.0
@@ -251,19 +250,18 @@ The installed build has no console, so LiteTerm writes panics and errors that wo
 | macOS | `~/Library/Application Support/com.liteterm.app/liteterm.log` |
 | Linux | `~/.local/share/com.liteterm.app/liteterm.log` |
 
-To get DevTools (<kbd>F12</kbd>) in a release build, build the diagnostic installer with `pnpm tauri build --features diag`. To compare dev with the installer fairly, build with `pnpm tauri build --no-bundle` and start `src-tauri/target/release/liteterm` from the file manager, not a terminal, so it gets the same environment as an installed app.
-
 ### Project layout
 
 ```
-src/                     Vue 3 frontend: views, components, stores, design tokens
-src-tauri/src/ssh/       russh client, session pool, SFTP, port forwarding
-src-tauri/src/store/     SQLite (migrations and queries), keyring helpers, vaults and stored keys
-src-tauri/src/cloud/     optional sync: vault and team encryption, Supabase client, sync loop
+app/src/                 the interface: pages, dialogs, terminal, themes
+app/samples/             the sample data
+core/src/ssh/            russh client, session pool, SFTP, port forwarding
+core/src/store/          SQLite (migrations and queries), keyring helpers, vaults and stored keys
+core/src/cloud/          optional sync: vault and team encryption, Supabase client, sync loop
+core/src/commands/       what the interface can ask of the core
 supabase/migrations/     the sync server's schema and access rules
 supabase/tests/          the server's team vault rules, tried in a rolled-back transaction
-src-tauri/src/commands/  Tauri commands
-src-tauri/vendor/        portable-pty fork (ConPTY passthrough)
+vendor/                  portable-pty fork (ConPTY passthrough)
 site/                    the landing page (Astro), deployed to GitHub Pages
 docs/readme/             the images in this README
 ```
@@ -272,12 +270,12 @@ docs/readme/             the images in this README
 
 ## Thanks
 
-Built on [Tauri](https://tauri.app), [russh](https://github.com/Eugeny/russh), [xterm.js](https://xtermjs.org), [TipTap](https://tiptap.dev) and [Lucide](https://lucide.dev). The animated illustrations on the website and in this README were built with the Stageshow kit (MIT).
+Built on [Rune](https://github.com/anomalyco/rune), [russh](https://github.com/Eugeny/russh), [alacritty_terminal](https://github.com/alacritty/alacritty) and [Lucide](https://lucide.dev). The animated illustrations on the website and in this README were built with the Stageshow kit (MIT).
 
 <br>
 
 ## License
 
-LiteTerm is released under the [MIT License](LICENSE). The vendored `portable-pty` fork in `src-tauri/vendor/` keeps its own license.
+LiteTerm is released under the [MIT License](LICENSE). The vendored `portable-pty` fork in `vendor/` keeps its own license.
 
 <sub>Termius, Windows, macOS and Linux are trademarks of their respective owners. LiteTerm is not affiliated with or endorsed by them.</sub>

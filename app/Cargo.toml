@@ -1,0 +1,137 @@
+[package]
+name = "liteterm-app"
+version = "1.14.0"
+authors = ["Adit Tanu"]
+license = "MIT"
+repository = "https://github.com/adittanu/liteterm"
+description = "A fast, lightweight SSH client"
+edition = "2024"
+default-run = "liteterm"
+
+[[bin]]
+name = "liteterm"
+path = "src/main.rs"
+
+[features]
+# The sample data in samples/ and named scenes, for the tests and for pictures
+# of the interface. Never part of a release.
+fixtures = []
+
+[dependencies]
+liteterm-core = { path = "../core" }
+rune = { git = "https://github.com/anomalyco/rune", rev = "080b6271e3f0d3e15b2d7c0a718265217a6a8084", default-features = false, features = [
+  "accessibility", "animated", "app-drag", "cpu-boot", "css-grid", "dbus", "desktop-shell", "devtools",
+  "gif", "headless", "icons", "jpeg", "json", "layer-effects", "native-file-dialog", "partial-damage", "png",
+  "retained-paint", "svg", "svg-raster", "terminal-grid", "text-edit", "text-full", "text-selection",
+  "virtual-list", "wayland-csd-frame", "webp", "x11",
+] }
+# Rune's own scroll bar and desktop notices, at the same version
+rune-kit-core = { git = "https://github.com/anomalyco/rune", rev = "080b6271e3f0d3e15b2d7c0a718265217a6a8084", default-features = false }
+rune-notify = { git = "https://github.com/anomalyco/rune", rev = "080b6271e3f0d3e15b2d7c0a718265217a6a8084" }
+alacritty_terminal = "0.26"
+serde = { version = "1", features = ["derive"] }
+unicode-normalization = "0.1"
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+base64 = "0.22"
+regex = "1"
+# The patterns of the find bar were JavaScript's: look-around and back-references
+fancy-regex = "0.22"
+
+# The installers (see .github/workflows/release.yml). Names, folders and
+# registry keys are those of the Tauri releases before this one, so these install
+# over them.
+[package.metadata.packager]
+product-name = "LiteTerm"
+identifier = "com.liteterm.app"
+category = "DeveloperTool"
+icons = ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"]
+
+[package.metadata.packager.macos]
+minimum-system-version = "11.0"
+
+[package.metadata.packager.deb]
+package-name = "lite-term"
+section = "net"
+# X11 needs the last two; they are opened at run time, so nothing else names
+# them (the same for the AppImage and the rpm below)
+depends = ["libdbus-1-3", "libxkbcommon0", "libxkbcommon-x11-0"]
+desktop-template = "liteterm.desktop"
+
+[package.metadata.packager.appimage]
+libs = ["libxkbcommon.so.0", "libxkbcommon-x11.so.0", "libxcb-xkb.so.1"]
+
+[package.metadata.packager.nsis]
+# What "Delete the application data" removes when uninstalling
+appdata-paths = ['$APPDATA\$IDENTIFIER', '$LOCALAPPDATA\$IDENTIFIER']
+# The Tauri releases had their shortcut here; this installer's is in a folder
+preinstall-section = '''
+Section OldShortcut
+  Delete "$SMPROGRAMS\LiteTerm.lnk"
+SectionEnd
+'''
+
+[package.metadata.generate-rpm]
+name = "lite-term"
+# By library: Fedora and openSUSE give the package different names
+requires = { "libxkbcommon-x11.so.0()(64bit)" = "*" }
+assets = [
+  { source = "target/release/liteterm", dest = "/usr/bin/liteterm", mode = "755" },
+  { source = "liteterm.desktop", dest = "/usr/share/applications/liteterm.desktop", mode = "644" },
+  { source = "icons/32x32.png", dest = "/usr/share/icons/hicolor/32x32/apps/liteterm.png", mode = "644" },
+  { source = "icons/128x128.png", dest = "/usr/share/icons/hicolor/128x128/apps/liteterm.png", mode = "644" },
+  { source = "icons/128x128@2x.png", dest = "/usr/share/icons/hicolor/256x256@2/apps/liteterm.png", mode = "644" },
+]
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[workspace]
+
+[patch.crates-io]
+# Local fork: ConPTY passthrough (see vendor/.../psuedocon.rs).
+portable-pty = { path = "../vendor/portable-pty" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3
+# Layout, text and drawing: the tests and the pictures wait for these
+[profile.dev.package.rune-core]
+opt-level = 2
+[profile.dev.package.rune-deflate]
+opt-level = 2
+[profile.dev.package.rune-el]
+opt-level = 2
+[profile.dev.package.rune-image]
+opt-level = 2
+[profile.dev.package.rune-layout]
+opt-level = 2
+[profile.dev.package.rune-paint]
+opt-level = 2
+[profile.dev.package.rune-render-core]
+opt-level = 2
+[profile.dev.package.rune-render-fx]
+opt-level = 2
+[profile.dev.package.rune-runtime]
+opt-level = 2
+[profile.dev.package.rune-shape]
+opt-level = 2
+[profile.dev.package.rune-svg]
+opt-level = 2
+[profile.dev.package.rune-text]
+opt-level = 2
+[profile.dev.package.rune-text-raster]
+opt-level = 2
+[profile.dev.package.rune-runtime-paint]
+opt-level = 2
+[profile.dev.package.rune-motion]
+opt-level = 2
+[profile.dev.package.rune-vector]
+opt-level = 2

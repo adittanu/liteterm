@@ -1,0 +1,9 @@
+[Desktop Entry]
+Categories=Network;RemoteAccess;TerminalEmulator;
+Comment=A fast, lightweight SSH client
+Exec=liteterm
+StartupWMClass=com.liteterm.app
+Icon=liteterm
+Name=LiteTerm
+Terminal=false
+Type=Application

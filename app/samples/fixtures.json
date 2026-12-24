@@ -1,0 +1,894 @@
+{
+ "now": 1798020000000,
+ "homeDir": "/home/sari",
+ "version": "1.14.0",
+ "commands": {
+  "list_hosts": [
+   {
+    "id": 1,
+    "group_id": 1,
+    "label": "web-01",
+    "address": "192.0.2.10",
+    "port": 22,
+    "username": "deploy",
+    "auth_method": "key",
+    "password_saved": false,
+    "has_password": false,
+    "key_path": null,
+    "credential_id": 1,
+    "credential_name": "Deploy key",
+    "os": "ubuntu",
+    "sort": 1,
+    "last_used_at": 1798019760000,
+    "jump_host_id": null,
+    "startup_command": null,
+    "agent_forwarding": false,
+    "protocol": "ssh",
+    "baud_rate": null,
+    "team_id": null
+   },
+   {
+    "id": 2,
+    "group_id": 1,
+    "label": "web-02",
+    "address": "192.0.2.11",
+    "port": 22,
+    "username": "deploy",
+    "auth_method": "key",
+    "password_saved": false,
+    "has_password": false,
+    "key_path": null,
+    "credential_id": 1,
+    "credential_name": "Deploy key",
+    "os": "ubuntu",
+    "sort": 2,
+    "last_used_at": 1798009200000,
+    "jump_host_id": null,
+    "startup_command": null,
+    "agent_forwarding": false,
+    "protocol": "ssh",
+    "baud_rate": null,
+    "team_id": null
+   },
+   {
+    "id": 3,
+    "group_id": 1,
+    "label": "db-primary",
+    "address": "db.example.com",
+    "port": 2222,
+    "username": "postgres",
+    "auth_method": "key",
+    "password_saved": false,
+    "has_password": false,
+    "key_path": null,
+    "credential_id": null,
+    "credential_name": null,
+    "os": "debian",
+    "sort": 3,
+    "last_used_at": 1797847200000,
+    "jump_host_id": 1,
+    "startup_command": "cd /var/lib/postgresql",
+    "agent_forwarding": true,
+    "protocol": "ssh",
+    "baud_rate": null,
+    "team_id": null
+   },
+   {
+    "id": 4,
+    "group_id": 2,
+    "label": "staging-api",
+    "address": "198.51.100.20",
+    "port": 22,
+    "username": "ubuntu",
+    "auth_method": "password",
+    "password_saved": true,
+    "has_password": true,
+    "key_path": null,
+    "credential_id": null,
+    "credential_name": null,
+    "os": "ubuntu",
+    "sort": 4,
+    "last_used_at": 1797242400000,
+    "jump_host_id": null,
+    "startup_command": null,
+    "agent_forwarding": false,
+    "protocol": "ssh",
+    "baud_rate": null,
+    "team_id": null
+   },
+   {
+    "id": 5,
+    "group_id": 2,
+    "label": "staging-worker",
+    "address": "198.51.100.21",
+    "port": 22,
+    "username": "ubuntu",
+    "auth_method": "key",
+    "password_saved": false,
+    "has_password": false,
+    "key_path": null,
+    "credential_id": null,
+    "credential_name": null,
+    "os": "alpine",
+    "sort": 5,
+    "last_used_at": null,
+    "jump_host_id": null,
+    "startup_command": null,
+    "agent_forwarding": false,
+    "protocol": "ssh",
+    "baud_rate": null,
+    "team_id": null
+   },
+   {
+    "id": 6,
+    "group_id": 3,
+    "label": "nas",
+    "address": "192.0.2.50",
+    "port": 22,
+    "username": "admin",
+    "auth_method": "password",
+    "password_saved": true,
+    "has_password": true,
+    "key_path": null,
+    "credential_id": null,
+    "credential_name": null,
+    "os": "debian",
+    "sort": 6,
+    "last_used_at": 1795428000000,
+    "jump_host_id": null,
+    "startup_command": null,
+    "agent_forwarding": false,
+    "protocol": "ssh",
+    "baud_rate": null,
+    "team_id": null
+   },
+   {
+    "id": 7,
+    "group_id": 3,
+    "label": "raspberry pi",
+    "address": "192.0.2.51",
+    "port": 22,
+    "username": "pi",
+    "auth_method": "key",
+    "password_saved": false,
+    "has_password": false,
+    "key_path": null,
+    "credential_id": null,
+    "credential_name": null,
+    "os": "raspbian",
+    "sort": 7,
+    "last_used_at": null,
+    "jump_host_id": null,
+    "startup_command": null,
+    "agent_forwarding": false,
+    "protocol": "ssh",
+    "baud_rate": null,
+    "team_id": null
+   },
+   {
+    "id": 8,
+    "group_id": null,
+    "label": "macbook",
+    "address": "macbook.local",
+    "port": 22,
+    "username": "sari",
+    "auth_method": "agent",
+    "password_saved": false,
+    "has_password": false,
+    "key_path": null,
+    "credential_id": null,
+    "credential_name": null,
+    "os": "macos",
+    "sort": 8,
+    "last_used_at": 1797998400000,
+    "jump_host_id": null,
+    "startup_command": null,
+    "agent_forwarding": false,
+    "protocol": "ssh",
+    "baud_rate": null,
+    "team_id": null
+   },
+   {
+    "id": 9,
+    "group_id": null,
+    "label": "core-switch",
+    "address": "192.0.2.1",
+    "port": 23,
+    "username": "",
+    "auth_method": "key",
+    "password_saved": false,
+    "has_password": false,
+    "key_path": null,
+    "credential_id": null,
+    "credential_name": null,
+    "os": null,
+    "sort": 9,
+    "last_used_at": null,
+    "jump_host_id": null,
+    "startup_command": null,
+    "agent_forwarding": false,
+    "protocol": "telnet",
+    "baud_rate": null,
+    "team_id": null
+   },
+   {
+    "id": 10,
+    "group_id": null,
+    "label": "router console",
+    "address": "/dev/ttyUSB0",
+    "port": 22,
+    "username": "",
+    "auth_method": "key",
+    "password_saved": false,
+    "has_password": false,
+    "key_path": null,
+    "credential_id": null,
+    "credential_name": null,
+    "os": null,
+    "sort": 10,
+    "last_used_at": null,
+    "jump_host_id": null,
+    "startup_command": null,
+    "agent_forwarding": false,
+    "protocol": "serial",
+    "baud_rate": 115200,
+    "team_id": null
+   },
+   {
+    "id": 11,
+    "group_id": 4,
+    "label": "bastion",
+    "address": "bastion.example.net",
+    "port": 22,
+    "username": "ops",
+    "auth_method": "key",
+    "password_saved": false,
+    "has_password": false,
+    "key_path": null,
+    "credential_id": null,
+    "credential_name": null,
+    "os": "fedora",
+    "sort": 11,
+    "last_used_at": 1797926400000,
+    "jump_host_id": null,
+    "startup_command": null,
+    "agent_forwarding": false,
+    "protocol": "ssh",
+    "baud_rate": null,
+    "team_id": "team-nusantara"
+   },
+   {
+    "id": 12,
+    "group_id": 4,
+    "label": "k8s-node-a",
+    "address": "203.0.113.31",
+    "port": 22,
+    "username": "core",
+    "auth_method": "key",
+    "password_saved": false,
+    "has_password": false,
+    "key_path": null,
+    "credential_id": null,
+    "credential_name": null,
+    "os": "arch",
+    "sort": 12,
+    "last_used_at": null,
+    "jump_host_id": null,
+    "startup_command": null,
+    "agent_forwarding": false,
+    "protocol": "ssh",
+    "baud_rate": null,
+    "team_id": "team-nusantara"
+   }
+  ],
+  "list_groups": [
+   {
+    "id": 1,
+    "name": "Production",
+    "sort": 0,
+    "team_id": null
+   },
+   {
+    "id": 2,
+    "name": "Staging",
+    "sort": 1,
+    "team_id": null
+   },
+   {
+    "id": 3,
+    "name": "Homelab",
+    "sort": 2,
+    "team_id": null
+   },
+   {
+    "id": 4,
+    "name": "Shared infra",
+    "sort": 3,
+    "team_id": "team-nusantara"
+   }
+  ],
+  "list_credentials": [
+   {
+    "id": 1,
+    "name": "Deploy key",
+    "username": "deploy",
+    "auth_method": "key",
+    "password_saved": false,
+    "has_password": false,
+    "key_path": "~/.ssh/id_ed25519",
+    "team_id": null,
+    "key_stored": false
+   },
+   {
+    "id": 2,
+    "name": "Admin password",
+    "username": "admin",
+    "auth_method": "password",
+    "password_saved": true,
+    "has_password": true,
+    "key_path": null,
+    "team_id": null,
+    "key_stored": false
+   },
+   {
+    "id": 3,
+    "name": "Ops team key",
+    "username": "ops",
+    "auth_method": "key",
+    "password_saved": false,
+    "has_password": false,
+    "key_path": null,
+    "team_id": "team-nusantara",
+    "key_stored": true
+   },
+   {
+    "id": 4,
+    "name": "SSH agent",
+    "username": "sari",
+    "auth_method": "agent",
+    "password_saved": false,
+    "has_password": false,
+    "key_path": null,
+    "team_id": null,
+    "key_stored": false
+   }
+  ],
+  "list_snippets": [
+   {
+    "id": 1,
+    "name": "Disk usage",
+    "command": "df -h | sort -k5 -r",
+    "sort": 0,
+    "team_id": null
+   },
+   {
+    "id": 2,
+    "name": "Tail service log",
+    "command": "journalctl -u {{service}} -f --since \"{{since:10 min ago}}\"",
+    "sort": 1,
+    "team_id": null
+   },
+   {
+    "id": 3,
+    "name": "Update packages",
+    "command": "sudo apt update && sudo apt upgrade -y",
+    "sort": 2,
+    "team_id": null
+   },
+   {
+    "id": 4,
+    "name": "Restart deployment",
+    "command": "kubectl rollout restart deploy/{{name}} -n {{namespace:default}}",
+    "sort": 3,
+    "team_id": "team-nusantara"
+   }
+  ],
+  "list_notes": [
+   {
+    "id": 1,
+    "title": "Deploy checklist",
+    "body": "# Deploy checklist\n\nBefore every release, **in this order**:\n\n- [x] Run the test suite\n- [x] Back up the database\n- [ ] Put `web-02` in maintenance\n- [ ] Watch the logs for *10 minutes*\n\n## Rollback\n\n1. Check out the last tag\n2. Restart the service\n\n```bash\ngit checkout v1.13.0\nsudo systemctl restart app\n```\n\n> Tell the team before a rollback.\n\n| Server | Role |\n| --- | --- |\n| web-01 | live |\n| web-02 | standby |\n\nSee [the runbook](https://example.com/runbook).\n\n#ops #release",
+    "pinned": true,
+    "tags": [
+     "ops",
+     "release"
+    ],
+    "created_at": "2026-12-22T09:48:00.000Z",
+    "updated_at": "2026-12-23T09:48:00.000Z",
+    "host_id": 1,
+    "sort": 1,
+    "archived": false,
+    "team_id": null
+   },
+   {
+    "id": 2,
+    "title": "Postgres tuning",
+    "body": "shared_buffers = 4GB\nwork_mem = 64MB\n\nRestart needed after changing `shared_buffers`.\n\n#database",
+    "pinned": false,
+    "tags": [
+     "database"
+    ],
+    "created_at": "2026-12-22T05:00:00.000Z",
+    "updated_at": "2026-12-23T05:00:00.000Z",
+    "host_id": 3,
+    "sort": 2,
+    "archived": false,
+    "team_id": null
+   },
+   {
+    "id": 3,
+    "title": "Homelab IP list",
+    "body": "- nas: 192.0.2.50\n- pi: 192.0.2.51\n- switch: 192.0.2.1\n\n#homelab",
+    "pinned": false,
+    "tags": [
+     "homelab"
+    ],
+    "created_at": "2026-12-19T10:00:00.000Z",
+    "updated_at": "2026-12-20T10:00:00.000Z",
+    "host_id": null,
+    "sort": 3,
+    "archived": false,
+    "team_id": null
+   },
+   {
+    "id": 4,
+    "title": "On-call handover",
+    "body": "Alerts from the last week and what is still open.\n\n#ops",
+    "pinned": false,
+    "tags": [
+     "ops"
+    ],
+    "created_at": "2026-12-16T10:00:00.000Z",
+    "updated_at": "2026-12-17T10:00:00.000Z",
+    "host_id": null,
+    "sort": 4,
+    "archived": false,
+    "team_id": "team-nusantara"
+   },
+   {
+    "id": 5,
+    "title": "Ideas",
+    "body": "Automate certificate renewal.",
+    "pinned": false,
+    "tags": [],
+    "created_at": "2026-11-12T10:00:00.000Z",
+    "updated_at": "2026-11-13T10:00:00.000Z",
+    "host_id": null,
+    "sort": 5,
+    "archived": false,
+    "team_id": null
+   },
+   {
+    "id": 6,
+    "title": "Old migration plan",
+    "body": "Done in October.",
+    "pinned": false,
+    "tags": [],
+    "created_at": "2026-10-13T10:00:00.000Z",
+    "updated_at": "2026-10-14T10:00:00.000Z",
+    "host_id": null,
+    "sort": 6,
+    "archived": true,
+    "team_id": null
+   }
+  ],
+  "list_forwards": [
+   {
+    "id": 1,
+    "host_id": 3,
+    "name": "Production database",
+    "kind": "local",
+    "local_port": 5433,
+    "remote_host": "localhost",
+    "remote_port": 5432,
+    "auto_start": true,
+    "team_id": null
+   },
+   {
+    "id": 2,
+    "host_id": 1,
+    "name": "Webhook to laptop",
+    "kind": "remote",
+    "local_port": 3000,
+    "remote_host": "localhost",
+    "remote_port": 8080,
+    "auto_start": false,
+    "team_id": null
+   },
+   {
+    "id": 3,
+    "host_id": 11,
+    "name": "Office proxy",
+    "kind": "dynamic",
+    "local_port": 1080,
+    "remote_host": "",
+    "remote_port": 0,
+    "auto_start": false,
+    "team_id": "team-nusantara"
+   }
+  ],
+  "list_active_forwards": [
+   1
+  ],
+  "get_settings": {
+   "theme": "dark",
+   "terminalFontSize": 13,
+   "confirmDeleteFile": true,
+   "autoSudoPassword": true,
+   "autoReconnect": true,
+   "notifyCommandDone": true,
+   "keepAwake": true,
+   "autosuggest": true,
+   "autosuggestImport": true,
+   "keybindings": {},
+   "hostsLayout": "modern"
+  },
+  "list_teams": [
+   {
+    "id": "team-nusantara",
+    "name": "Nusantara Ops",
+    "role": "owner",
+    "epoch": 2
+   }
+  ],
+  "list_known_hosts": [
+   {
+    "host": "192.0.2.10:22",
+    "key_type": "ssh-ed25519",
+    "public_key": "AAAAC3NzaC1lZDI1NTE5AAAAIExample0ExampleExampleExampleExampleExample0",
+    "fingerprint": "SHA256:Zk3uQx7PbN0tVw9RrYc1LmA5sDf8GhJ2kXeTiOpUa4",
+    "added_at": "2026-11-13T10:00:00.000Z"
+   },
+   {
+    "host": "192.0.2.11:22",
+    "key_type": "ssh-ed25519",
+    "public_key": "AAAAC3NzaC1lZDI1NTE5AAAAIExample1ExampleExampleExampleExampleExample1",
+    "fingerprint": "SHA256:k3uQx7PbN0tVw9RrYc1LmA5sDf8GhJ2kXeTiOpUa4a",
+    "added_at": "2026-11-14T10:00:00.000Z"
+   },
+   {
+    "host": "[db.example.com]:2222",
+    "key_type": "ecdsa-sha2-nistp256",
+    "public_key": "AAAAC3NzaC1lZDI1NTE5AAAAIExample2ExampleExampleExampleExampleExample2",
+    "fingerprint": "SHA256:3uQx7PbN0tVw9RrYc1LmA5sDf8GhJ2kXeTiOpUa4ab",
+    "added_at": "2026-12-11T10:00:00.000Z"
+   },
+   {
+    "host": "bastion.example.net:22",
+    "key_type": "rsa-sha2-512",
+    "public_key": "AAAAC3NzaC1lZDI1NTE5AAAAIExample3ExampleExampleExampleExampleExample3",
+    "fingerprint": "SHA256:uQx7PbN0tVw9RrYc1LmA5sDf8GhJ2kXeTiOpUa4abc",
+    "added_at": "2026-12-20T10:00:00.000Z"
+   }
+  ],
+  "list_session_logs": [
+   {
+    "id": 50,
+    "host_id": 1,
+    "label": "web-01",
+    "username": "deploy",
+    "address": "192.0.2.10",
+    "started_at": "2026-12-23T09:26:00.000Z",
+    "ended_at": null
+   },
+   {
+    "id": 49,
+    "host_id": 8,
+    "label": "macbook",
+    "username": "sari",
+    "address": "macbook.local",
+    "started_at": "2026-12-23T04:00:00.000Z",
+    "ended_at": "2026-12-23T05:00:00.000Z"
+   },
+   {
+    "id": 48,
+    "host_id": 2,
+    "label": "web-02",
+    "username": "deploy",
+    "address": "192.0.2.11",
+    "started_at": "2026-12-22T07:00:00.000Z",
+    "ended_at": "2026-12-22T07:30:00.000Z"
+   },
+   {
+    "id": 47,
+    "host_id": 3,
+    "label": "db-primary",
+    "username": "postgres",
+    "address": "db.example.com",
+    "started_at": "2026-12-21T10:00:00.000Z",
+    "ended_at": "2026-12-21T10:40:00.000Z"
+   },
+   {
+    "id": 46,
+    "host_id": null,
+    "label": "old-server",
+    "username": "root",
+    "address": "203.0.113.9",
+    "started_at": "2026-12-14T10:00:00.000Z",
+    "ended_at": "2026-12-14T10:01:30.000Z"
+   }
+  ],
+  "cloud_status": {
+   "state": "ready",
+   "email": "sari@example.com",
+   "syncing": false,
+   "lastSyncAt": 1798019880000,
+   "error": null,
+   "pending": 0
+  },
+  "cloud_teams": {
+   "safetyCode": "48213 90457 11862 73509",
+   "teams": [
+    {
+     "id": "team-nusantara",
+     "name": "Nusantara Ops",
+     "role": "owner",
+     "epoch": 2
+    }
+   ],
+   "invites": [
+    {
+     "id": "inv-1",
+     "teamName": "Studio Dev",
+     "invitedBy": "budi@example.com",
+     "role": "editor",
+     "expiresAt": "2026-12-28T10:00:00.000Z",
+     "accepted": false
+    }
+   ]
+  },
+  "cloud_team_detail": {
+   "members": [
+    {
+     "userId": "u1",
+     "email": "sari@example.com",
+     "role": "owner",
+     "isMe": true
+    },
+    {
+     "userId": "u2",
+     "email": "budi@example.com",
+     "role": "editor",
+     "isMe": false
+    },
+    {
+     "userId": "u3",
+     "email": "tono@example.com",
+     "role": "viewer",
+     "isMe": false
+    }
+   ],
+   "pending": [
+    {
+     "id": "p1",
+     "email": "wati@example.com",
+     "role": "editor",
+     "expiresAt": "2026-12-29T10:00:00.000Z",
+     "accepted": true,
+     "safetyCode": "10934 55720 88314 26107"
+    },
+    {
+     "id": "p2",
+     "email": "agus@example.com",
+     "role": "viewer",
+     "expiresAt": "2026-12-26T10:00:00.000Z",
+     "accepted": false,
+     "safetyCode": null
+    }
+   ]
+  },
+  "check_update": {
+   "available": false,
+   "currentVersion": "1.14.0",
+   "latestVersion": "1.14.0",
+   "releaseUrl": null,
+   "notes": null,
+   "asset": null,
+   "autoInstall": true,
+   "installMethod": "installer"
+  },
+  "list_serial_ports": [
+   {
+    "name": "/dev/ttyUSB0",
+    "description": "USB serial adapter"
+   }
+  ],
+  "history_list": [
+   "ls -la",
+   "git status --short",
+   "sudo systemctl restart app",
+   "./deploy.sh production"
+  ],
+  "keygen_defaults": {
+   "name": "id_ed25519_2",
+   "comment": "sari@laptop",
+   "dir": "/home/sari/.ssh"
+  },
+  "local_drives": [
+   "/"
+  ],
+  "local_list": [
+   {
+    "name": "Documents",
+    "kind": "dir",
+    "size": 4096,
+    "mtime": 1797847200,
+    "permissions": 493
+   },
+   {
+    "name": "Downloads",
+    "kind": "dir",
+    "size": 4096,
+    "mtime": 1798009200,
+    "permissions": 493
+   },
+   {
+    "name": "Projects",
+    "kind": "dir",
+    "size": 4096,
+    "mtime": 1798018800,
+    "permissions": 493
+   },
+   {
+    "name": ".ssh",
+    "kind": "dir",
+    "size": 4096,
+    "mtime": 1795428000,
+    "permissions": 448
+   },
+   {
+    "name": "backup.tar.gz",
+    "kind": "file",
+    "size": 734003200,
+    "mtime": 1797588000,
+    "permissions": 420
+   },
+   {
+    "name": "notes.md",
+    "kind": "file",
+    "size": 2310,
+    "mtime": 1798017000,
+    "permissions": 420
+   },
+   {
+    "name": "photo.png",
+    "kind": "file",
+    "size": 1840221,
+    "mtime": 1796983200,
+    "permissions": 420
+   },
+   {
+    "name": "todo.txt",
+    "kind": "file",
+    "size": 312,
+    "mtime": 1797933600,
+    "permissions": 420
+   }
+  ],
+  "local_places": [
+   {
+    "label": "Home",
+    "path": "/home/sari"
+   },
+   {
+    "label": "Desktop",
+    "path": "/home/sari/Desktop"
+   },
+   {
+    "label": "Documents",
+    "path": "/home/sari/Documents"
+   },
+   {
+    "label": "Downloads",
+    "path": "/home/sari/Downloads"
+   }
+  ],
+  "sftp_list": [
+   {
+    "name": "current",
+    "kind": "symlink",
+    "size": 24,
+    "mtime": 1798005600,
+    "permissions": 511
+   },
+   {
+    "name": "releases",
+    "kind": "dir",
+    "size": 4096,
+    "mtime": 1798005600,
+    "permissions": 493
+   },
+   {
+    "name": "shared",
+    "kind": "dir",
+    "size": 4096,
+    "mtime": 1792836000,
+    "permissions": 493
+   },
+   {
+    "name": ".bashrc",
+    "kind": "file",
+    "size": 3771,
+    "mtime": 1780740000,
+    "permissions": 420
+   },
+   {
+    "name": "app.log",
+    "kind": "file",
+    "size": 18250112,
+    "mtime": 1798019880,
+    "permissions": 416
+   },
+   {
+    "name": "deploy.sh",
+    "kind": "file",
+    "size": 1532,
+    "mtime": 1797242400,
+    "permissions": 493
+   },
+   {
+    "name": "docker-compose.yml",
+    "kind": "file",
+    "size": 2048,
+    "mtime": 1795168800,
+    "permissions": 420
+   },
+   {
+    "name": ".env",
+    "kind": "file",
+    "size": 412,
+    "mtime": 1795168800,
+    "permissions": 384
+   }
+  ],
+  "sftp_home": "/home/deploy",
+  "import_ssh_preview": {
+   "config_found": true,
+   "known_host_count": 7,
+   "hosts": [
+    {
+     "alias": "gateway",
+     "hostname": "203.0.113.5",
+     "port": 22,
+     "user": "admin",
+     "identity_file": "~/.ssh/id_ed25519",
+     "group": null,
+     "exists": false,
+     "password": null,
+     "key_pem": null,
+     "key_passphrase": null
+    },
+    {
+     "alias": "build-box",
+     "hostname": "build.example.com",
+     "port": 2200,
+     "user": "ci",
+     "identity_file": "~/.ssh/id_ed25519",
+     "group": null,
+     "exists": false,
+     "password": null,
+     "key_pem": null,
+     "key_passphrase": null
+    },
+    {
+     "alias": "web-01",
+     "hostname": "192.0.2.10",
+     "port": 22,
+     "user": "deploy",
+     "identity_file": "~/.ssh/id_ed25519",
+     "group": null,
+     "exists": true,
+     "password": null,
+     "key_pem": null,
+     "key_passphrase": null
+    }
+   ]
+  },
+  "history_import": 0,
+  "resolve_host": [
+   "192.0.2.10"
+  ],
+  "clipboard_text": null
+ },
+ "terminal": "Welcome to Ubuntu 24.04.3 LTS (GNU/Linux 6.8.0-90-generic x86_64)\r\n\r\nLast login: Wed Dec 23 09:41:07 2026 from 192.0.2.77\r\n\u001b[1;32mdeploy@web-01\u001b[0m:\u001b[1;34m~/app\u001b[0m$ ls -la --color\r\ntotal 48\r\ndrwxr-xr-x  6 deploy deploy  4096 Dec 23 06:02 \u001b[1;34m.\u001b[0m\r\nlrwxrwxrwx  1 deploy deploy    24 Dec 23 06:02 \u001b[1;36mcurrent\u001b[0m -> \u001b[1;34mreleases/v1.14.0\u001b[0m\r\n-rwxr-xr-x  1 deploy deploy  1532 Dec 14 10:00 \u001b[1;32mdeploy.sh\u001b[0m\r\ndrwxr-xr-x  8 deploy deploy  4096 Dec 23 06:02 \u001b[1;34mreleases\u001b[0m\r\n\u001b[1;32mdeploy@web-01\u001b[0m:\u001b[1;34m~/app\u001b[0m$ git status --short\r\n \u001b[31mM\u001b[0m src/main.rs\r\n\u001b[32mA\u001b[0m  src/theme.rs\r\n\u001b[31m??\u001b[0m notes.md\r\n\u001b[1;32mdeploy@web-01\u001b[0m:\u001b[1;34m~/app\u001b[0m$ ./status\r\n┌──────────┬────────┬──────────┐\r\n│ \u001b[1mservice\u001b[0m  │ \u001b[1mstate\u001b[0m  │ \u001b[1muptime\u001b[0m   │\r\n├──────────┼────────┼──────────┤\r\n│ api      │ \u001b[42;30m  up  \u001b[0m │ 12d 4h   │\r\n│ worker   │ \u001b[43;30m slow \u001b[0m │ 3h 12m   │\r\n│ mailer   │ \u001b[41;97m down \u001b[0m │ -        │\r\n└──────────┴────────┴──────────┘\r\n\u001b[3mitalic\u001b[0m \u001b[4munderline\u001b[0m \u001b[7minverse\u001b[0m \u001b[2mdim\u001b[0m \u001b[9mstrike\u001b[0m \u001b[38;5;208m256-color\u001b[0m \u001b[38;2;120;180;255mtruecolor\u001b[0m\r\n\u001b[40m   \u001b[41m   \u001b[42m   \u001b[43m   \u001b[44m   \u001b[45m   \u001b[46m   \u001b[47m   \u001b[0m\r\n\u001b[100m   \u001b[101m   \u001b[102m   \u001b[103m   \u001b[104m   \u001b[105m   \u001b[106m   \u001b[107m   \u001b[0m\r\n日本語 ✓ 100% █▓▒░ 🚀\r\n\u001b[1;32mdeploy@web-01\u001b[0m:\u001b[1;34m~/app\u001b[0m$ "
+}
