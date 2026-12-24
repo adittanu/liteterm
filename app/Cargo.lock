@@ -1946,7 +1946,7 @@ checksum = "47d9d19d1d6efa0109d2f65ff4c85cddd50bd572e5a00127ab10987290bcefae"
 
 [[package]]
 name = "liteterm-app"
-version = "1.14.0"
+version = "2.0.0"
 dependencies = [
  "alacritty_terminal",
  "base64 0.22.1",
@@ -1965,7 +1965,7 @@ dependencies = [
 
 [[package]]
 name = "liteterm-core"
-version = "1.14.0"
+version = "2.0.0"
 dependencies = [
  "argon2 0.5.3",
  "base64 0.22.1",

@@ -6,7 +6,7 @@ exclude = ["app", "vendor"]
 resolver = "2"
 
 [workspace.package]
-version = "1.14.0"
+version = "2.0.0"
 authors = ["Adit Tanu"]
 license = "MIT"
 repository = "https://github.com/adittanu/liteterm"
