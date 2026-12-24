@@ -12,14 +12,14 @@ const installer = release.windows ? `${release.windows.size} MB installer` : 'Sm
 <section class="hero" aria-labelledby="hero-title">
   <div class="container copy">
     <a class="news" href="#platforms">
-      Now on Windows, macOS and Linux
+      New: a native app, with no browser inside
       <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
     </a>
 
     <h1 id="hero-title">Your servers, one shortcut away.</h1>
 
     <p class="lede">
-      LiteTerm is a small SSH client for Windows, macOS and Linux. The terminal, SFTP, port forwarding and your notes
+      LiteTerm is a small native SSH client for Windows, macOS and Linux. The terminal, SFTP, port forwarding and your notes
       share one window, and your passwords stay in the OS keychain.
     </p>
 
@@ -31,6 +31,11 @@ const installer = release.windows ? `${release.windows.size} MB installer` : 'Sm
       </a>
     </div>
 
+    <!-- Shown once the page's own quick connect is ready to answer -->
+    <button type="button" class="try" data-open-palette>
+      <kbd class="key" data-mod>Ctrl</kbd> <kbd class="key">K</kbd>
+      <span>Try it on this page</span>
+    </button>
     <p class="facts">
       {installer} <span aria-hidden="true">·</span> No account needed <span aria-hidden="true">·</span> Windows 10+, macOS 11+, Linux
     </p>
@@ -44,6 +49,12 @@ const installer = release.windows ? `${release.windows.size} MB installer` : 'Sm
     </div>
   </div>
 </section>
+
+<script>
+  if (/Mac/i.test(navigator.userAgent)) {
+    document.querySelectorAll('[data-mod]').forEach((k) => (k.textContent = '⌘'));
+  }
+</script>
 
 <style>
   .hero {
@@ -97,6 +108,31 @@ const installer = release.windows ? `${release.windows.size} MB installer` : 'Sm
     justify-content: center;
     gap: var(--space-3);
     margin-block-start: var(--space-2);
+  }
+
+  .try {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.25rem;
+    padding: 0 var(--space-3);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--accent-text);
+    font-size: 0.9375rem;
+    font-weight: 550;
+    cursor: pointer;
+    visibility: hidden;
+  }
+
+  :global([data-palette]) .try {
+    visibility: visible;
+  }
+
+  .try:hover {
+    background: var(--accent-soft);
+    color: var(--text);
   }
 
   .facts {

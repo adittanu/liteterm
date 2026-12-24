@@ -29,6 +29,14 @@ const faq = [
     a: 'Both are SSH clients with SFTP, port forwarding, snippets and jump hosts. LiteTerm is free and open source, syncs between your computers and shares team vaults without a subscription, keeps passwords in your OS keychain and adds notes you can run from. Termius has phone and tablet apps and Mosh; syncing needs its Pro plan, and team vaults its Team plan. The comparison table above lists the details.',
   },
   {
+    q: 'Is LiteTerm an Electron app?',
+    a: 'No. It is written in Rust and draws its own window, so there is no Chromium in it. Versions up to 1.14 showed their interface in your system’s web view; LiteTerm no longer needs that either.',
+  },
+  {
+    q: 'I already use LiteTerm. What changes when I update?',
+    a: 'The layout and the shortcuts stay the same, and so do your hosts, keys, notes, saved passwords and settings. A few view choices go back to their defaults once: list or grid, the order of notes, hidden files in SFTP, and privacy mode, so turn that on again if you use it. The download is larger than before, because the app now brings everything it needs to draw its window.',
+  },
+  {
     q: 'Can I bring my hosts from another app?',
     a: 'Yes. Import them from ~/.ssh/config (ProxyJump lines included), from a Termius export file or from a LiteTerm export. Your known_hosts file can come along too.',
   },
@@ -54,7 +62,7 @@ const faq = [
 <section class="section band" id="faq" aria-labelledby="faq-title">
   <div class="container narrow">
     <div class="section-head">
-      <p class="eyebrow"><b>04</b> · FAQ</p>
+      <p class="eyebrow"><b>05</b> · FAQ</p>
       <h2 id="faq-title">Questions before you install.</h2>
     </div>
 

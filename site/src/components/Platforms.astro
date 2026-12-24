@@ -37,7 +37,7 @@ const cards = [
     id: 'linux',
     name: 'Linux',
     beta: true,
-    requires: 'x86_64 with WebKitGTK 4.1, such as Ubuntu 22.04 or later',
+    requires: 'x86_64 with glibc 2.35 or later, such as Ubuntu 22.04',
     primary: appimage,
     primaryLabel: 'AppImage',
     others: [
@@ -51,17 +51,36 @@ const cards = [
     ],
   },
 ];
+
+// Checked on the release builds: what the programs link to and start, and
+// their CPU time over 20 seconds on the Hosts page (Linux)
+const native = [
+  { title: 'One process', text: 'The interface and the SSH core are a single program written in Rust.' },
+  { title: 'Quiet when idle', text: 'Nothing is redrawn while nothing changes. Left open on the Hosts page, it used no CPU time in our test on Linux.' },
+  { title: 'No web view needed', text: 'It no longer uses WebView2 on Windows or WebKitGTK on Linux, so there is none to install or keep up to date.' },
+];
 ---
 
 <section class="section band" id="platforms" aria-labelledby="platforms-title">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow"><b>03</b> · Platforms</p>
-      <h2 id="platforms-title">Small installers for three systems.</h2>
+      <p class="eyebrow"><b>04</b> · Platforms</p>
+      <h2 id="platforms-title">One native app for three systems.</h2>
       <p class="lede">
-        LiteTerm uses the web view your system already has, so there is no browser to bundle and nothing large to download.
+        LiteTerm draws its own window instead of showing a web page in one.
       </p>
     </div>
+
+    <ul class="native">
+      {
+        native.map((n) => (
+          <li>
+            <h3>{n.title}</h3>
+            <p>{n.text}</p>
+          </li>
+        ))
+      }
+    </ul>
 
     <div class="cards">
       {
@@ -108,6 +127,29 @@ const cards = [
   .band {
     border-block: 1px solid var(--line);
     background: var(--bg-2);
+  }
+
+  .native {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-4);
+    margin-block-end: var(--space-7);
+  }
+
+  /* Lines up with the text inside the cards below */
+  .native li {
+    padding-inline: var(--space-5);
+    border-inline-start: 1px solid var(--line-strong);
+  }
+
+  .native h3 {
+    font-size: var(--step-1);
+  }
+
+  .native p {
+    margin-block-start: var(--space-2);
+    color: var(--text-2);
+    font-size: 0.9375rem;
   }
 
   .cards {
@@ -195,6 +237,7 @@ const cards = [
   }
 
   @media (max-width: 62rem) {
+    .native,
     .cards {
       grid-template-columns: minmax(0, 1fr);
     }

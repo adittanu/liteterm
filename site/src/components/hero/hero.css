@@ -1,6 +1,6 @@
 /* The hero demo. Everything is scoped under .lt (the Stage's class); the
    keyframes sit outside. The look is LiteTerm's own dark theme
-   (src/styles/tokens.css in the app), mapped onto the kit's tokens, so the
+   (app/src/theme/data.rs), mapped onto the kit's tokens, so the
    mock reads as the product rather than as a generic window. */
 
 .lt .ss-stage {

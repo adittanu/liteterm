@@ -1,0 +1,22 @@
+---
+import Gallery from './demos/Gallery';
+import { withBase } from '../utils/url';
+---
+
+<section class="section band" id="look" aria-labelledby="look-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow"><b>02</b> · Look</p>
+      <h2 id="look-title">Nine themes, for the whole app.</h2>
+      <p class="lede">These are the app’s own pictures, with made-up servers in it. Pick a page and a theme; the terminal follows.</p>
+    </div>
+    <Gallery client:visible base={withBase('look/')} width={1800} height={1140} />
+  </div>
+</section>
+
+<style>
+  .band {
+    border-block: 1px solid var(--line);
+    background: var(--bg-2);
+  }
+</style>

@@ -1,6 +1,6 @@
 /* ============================================================
    LiteTerm site: tokens come from the app's own dark theme
-   (src/styles/tokens.css), nudged only where a pair has to
+   (app/src/theme/data.rs), nudged only where a pair has to
    pass 4.5:1 for body-size text. Contrast was measured, not
    eyeballed: white on --accent-fill 5.56:1, --text-3 on the
    lightest surface 5.2:1, everything else above 7:1.

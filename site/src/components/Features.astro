@@ -1,21 +1,21 @@
 ---
-import { ArrowRight, Bell, CheckCircle2, KeyRound, Lock, Play, Server, ShieldAlert, StickyNote } from 'lucide-react';
-
-const ICON = { size: 16, strokeWidth: 1.5, 'aria-hidden': true } as const;
-
-// What the quick-connect box turns a typed address into (src/utils/parseTarget.ts in the app)
-const targets = [
-  { typed: 'ops@203.0.113.7:2222', result: 'ops on 203.0.113.7, port 2222' },
-  { typed: 'ssh -p 2222 -J bastion deploy@10.0.4.12', result: 'port 2222, through bastion' },
-  { typed: 'https://git.example.com/team', result: 'git.example.com' },
-];
+import { CheckCircle2, Lock } from 'lucide-react';
+import QuickConnect from './demos/QuickConnect';
+import JumpChain from './demos/JumpChain';
+import Sftp from './demos/Sftp';
+import Forward from './demos/Forward';
+import NoteRun from './demos/NoteRun';
+import Split from './demos/Split';
+import KeyInstall from './demos/KeyInstall';
+import Suggest from './demos/Suggest';
+import Privacy from './demos/Privacy';
+import HostKey from './demos/HostKey';
 
 const also = [
   'Auto-reconnect',
   'Find in terminal, with regex',
   'Snippets with {{placeholders}}',
   'A startup command per host',
-  'Privacy mode for screenshots',
   'Paste a screenshot into an agent CLI',
   'Keeps your computer awake while a command runs',
   'SSH agent: 1Password, Bitwarden, KeePassXC',
@@ -23,7 +23,6 @@ const also = [
   'SSH certificates',
   'Telnet and serial consoles',
   'Import from ~/.ssh/config or a Termius export',
-  'Nine terminal themes',
   'Local terminal',
 ];
 ---
@@ -33,11 +32,13 @@ const also = [
     <div class="section-head">
       <p class="eyebrow"><b>01</b> · Features</p>
       <h2 id="features-title">One window for the whole SSH day.</h2>
-      <p class="lede">Terminal, files, tunnels and the notes you keep about them. No sign-in unless you want sync or a team.</p>
+      <p class="lede">
+        Terminal, files, tunnels and the notes you keep about them. Everything below can be tried right here; the servers are made up.
+      </p>
     </div>
 
     <div class="bento">
-      <article class="tile tile-quick">
+      <article class="tile tile-wide">
         <div class="copy">
           <h3>Quick connect from the keyboard</h3>
           <p>
@@ -45,159 +46,100 @@ const also = [
             host name and press Enter. Or paste an address, or a whole <code>ssh</code> command with its port, key and jump host.
           </p>
         </div>
-        <ul class="visual targets" aria-hidden="true">
-          {
-            targets.map((t) => (
-              <li>
-                <code>{t.typed}</code>
-                <ArrowRight size={14} strokeWidth={1.75} />
-                <span>{t.result}</span>
-              </li>
-            ))
-          }
-        </ul>
+        <div class="demo"><QuickConnect client:visible /></div>
       </article>
 
-      <article class="tile tile-jump">
+      <article class="tile">
         <div class="copy">
           <h3>Jump hosts, built in</h3>
           <p>Route through one bastion or a chain of them. ProxyJump lines in your <code>~/.ssh/config</code> come along when you import.</p>
         </div>
-        <div class="visual chain" aria-hidden="true">
-          <span class="node">Your computer</span>
-          <span class="link"></span>
-          <span class="node"><Server {...ICON} /> bastion</span>
-          <span class="link"></span>
-          <span class="node node-end"><Server {...ICON} /> db-primary</span>
-        </div>
+        <div class="demo"><JumpChain client:visible /></div>
       </article>
 
-      <article class="tile tile-sftp">
+      <article class="tile">
         <div class="copy">
           <h3>SFTP in two panes</h3>
-          <p>Browse, rename, upload and download files or whole folders, with progress and cancel. Copy between this computer and a host, or between two hosts.</p>
+          <p>Drag files or whole folders across, with progress and cancel. Between this computer and a host, or between two hosts.</p>
         </div>
-        <div class="visual transfer" aria-hidden="true">
-          <div class="transfer-head">
-            <span class="file">app-1.9.0.tar.gz</span>
-            <span class="route">to prod-api:/var/www</span>
-          </div>
-          <div class="bar"><span class="fill"></span></div>
-          <div class="transfer-foot">
-            <span>68%</span>
-            <span class="cancel">Cancel</span>
-          </div>
-        </div>
+        <div class="demo"><Sftp client:visible /></div>
       </article>
 
-      <article class="tile tile-fwd">
+      <article class="tile">
         <div class="copy">
           <h3>Port forwarding</h3>
-          <p>Local (<code>-L</code>), remote (<code>-R</code>) and a SOCKS proxy (<code>-D</code>), started from a list. A forward can start by itself when its host connects.</p>
+          <p>Local (<code>-L</code>), remote (<code>-R</code>) and a SOCKS proxy (<code>-D</code>). A forward can start by itself when its host connects.</p>
         </div>
-        <div class="visual route-card" aria-hidden="true">
-          <div class="route-row">
-            <code>localhost:5432</code>
-            <ArrowRight size={14} strokeWidth={1.75} />
-            <code>db.internal:5432</code>
-          </div>
-          <span class="running"><i></i> Running</span>
-        </div>
+        <div class="demo"><Forward client:visible /></div>
       </article>
 
-      <article class="tile tile-notes">
+      <article class="tile">
         <div class="copy">
-          <h3>Notes beside your servers</h3>
+          <h3>Notes that run</h3>
           <p>Write runbooks with tags, link a note to a host, and press Run on a code block to send it to that host’s terminal.</p>
         </div>
-        <div class="visual note" aria-hidden="true">
-          <div class="note-title"><StickyNote {...ICON} /> Reload nginx</div>
-          <div class="note-tags"><span>#prod</span><span>#runbook</span></div>
-          <div class="note-code">
-            <code>sudo nginx -s reload</code>
-            <span class="run"><Play size={12} strokeWidth={2} /> Run</span>
-          </div>
-        </div>
+        <div class="demo"><NoteRun client:visible /></div>
       </article>
 
-      <article class="tile tile-split">
+      <article class="tile">
         <div class="copy">
           <h3>Two panes in one tab</h3>
           <p>
-            Split right with <kbd class="key">Ctrl</kbd> <kbd class="key">Shift</kbd> <kbd class="key">D</kbd> or down with <kbd class="key">E</kbd>. Tail a
-            log on the left while you work on the right, then drag the line between them.
+            Split right with <kbd class="key">Ctrl</kbd> <kbd class="key">Shift</kbd> <kbd class="key">D</kbd> or down with <kbd class="key">Ctrl</kbd> <kbd class="key">Shift</kbd> <kbd class="key">E</kbd>, then drag
+            the line between them.
           </p>
         </div>
-        <div class="visual panes" aria-hidden="true">
-          <div class="pane">
-            <span class="pane-host">prod-api</span>
-            <code>tail -f app.log</code>
-          </div>
-          <div class="pane pane-focus">
-            <span class="pane-host">prod-api</span>
-            <code>systemctl restart api</code>
-          </div>
-        </div>
+        <div class="demo"><Split client:visible /></div>
       </article>
 
-      <article class="tile tile-keys">
+      <article class="tile">
         <div class="copy">
           <h3>Make a key and install it</h3>
           <p>
-            Generate an Ed25519 key from the Keychain page, then install it on a host in one step. LiteTerm adds it to <code>authorized_keys</code> and can switch
-            the host to log in with it.
+            LiteTerm generates an Ed25519 key, adds it to <code>authorized_keys</code> on a host, and can switch the host to log in with it.
           </p>
         </div>
-        <ul class="visual steps" aria-hidden="true">
-          <li><KeyRound {...ICON} /> <code>~/.ssh/liteterm_ed25519</code></li>
-          <li class="step-done"><CheckCircle2 {...ICON} /> Installed on prod-api</li>
-        </ul>
+        <div class="demo"><KeyInstall client:visible /></div>
       </article>
 
-      <article class="tile tile-suggest">
+      <article class="tile">
         <div class="copy">
           <h3>A terminal that remembers</h3>
           <p>
-            Grey suggestions come from the server’s own shell history; press <kbd class="key">→</kbd> to take one. When a long command finishes in another tab,
+            Grey suggestions come from the server’s own shell history; press <kbd class="key">Right arrow</kbd> to take one. When a long command finishes in another tab,
             LiteTerm tells you.
           </p>
         </div>
-        <div class="visual suggest" aria-hidden="true">
-          <div class="prompt">
-            <span class="ps">$</span>
-            <code>docker compose <span class="ghost-text">logs -f api</span></code>
-          </div>
-          <div class="notice"><Bell {...ICON} /> <span>staging finished a command after 2m 14s</span> <b>Show</b></div>
-        </div>
+        <div class="demo"><Suggest client:visible /></div>
       </article>
 
-      <article class="tile tile-secrets">
+      <article class="tile">
+        <div class="copy">
+          <h3>Ready for a screenshot</h3>
+          <p>
+            Privacy mode swaps host names and addresses for stand-ins, or blurs them. Turn it on: it works on every tile here.
+          </p>
+        </div>
+        <div class="demo"><Privacy client:visible /></div>
+      </article>
+
+      <article class="tile tile-wide tile-secrets">
         <div class="copy">
           <h3>Secrets and host keys stay in their place</h3>
           <p>
-            Passwords and key passphrases go to the Windows Credential Manager, the macOS Keychain or the Linux Secret Service, never into LiteTerm’s
-            hosts database. Turn on sync and they travel end-to-end encrypted.
+            Passwords and key passphrases go to your system’s keychain, never into LiteTerm’s hosts database. Turn on sync and they travel end-to-end
+            encrypted.
           </p>
+          <ul class="stores">
+            <li><Lock size={15} strokeWidth={1.5} aria-hidden="true" /> Windows Credential Manager</li>
+            <li><Lock size={15} strokeWidth={1.5} aria-hidden="true" /> macOS Keychain</li>
+            <li><Lock size={15} strokeWidth={1.5} aria-hidden="true" /> Linux Secret Service</li>
+          </ul>
           <p>
             The first time you connect, you check the server’s fingerprint. If a saved key ever changes, LiteTerm refuses to connect.
           </p>
         </div>
-        <div class="visual secrets" aria-hidden="true">
-          <ul class="stores">
-            <li><Lock {...ICON} /> Windows Credential Manager</li>
-            <li><Lock {...ICON} /> macOS Keychain</li>
-            <li><Lock {...ICON} /> Linux Secret Service</li>
-          </ul>
-          <div class="hostkey">
-            <div class="hostkey-title"><ShieldAlert size={18} strokeWidth={1.5} /> Verify Host Key</div>
-            <p>First connection to <code>203.0.113.7:2222</code>. Verify the server’s key fingerprint before trusting it.</p>
-            <code class="fingerprint">SHA256:uK2c8mQ4…Hx9fQ</code>
-            <div class="hostkey-actions">
-              <span class="ghost">Reject</span>
-              <span class="primary">Trust &amp; connect</span>
-            </div>
-          </div>
-        </div>
+        <div class="demo"><HostKey client:visible /></div>
       </article>
     </div>
 
@@ -219,6 +161,7 @@ const also = [
 
   .tile {
     display: flex;
+    grid-column: span 2;
     flex-direction: column;
     gap: var(--space-5);
     min-width: 0;
@@ -228,26 +171,14 @@ const also = [
     background: var(--surface);
   }
 
-  .tile-quick {
+  .tile-wide {
     grid-column: span 4;
   }
 
-  .tile-jump,
-  .tile-sftp,
-  .tile-fwd,
-  .tile-notes,
-  .tile-split,
-  .tile-keys,
-  .tile-suggest {
-    grid-column: span 2;
-  }
-
   .tile-secrets {
-    grid-column: span 6;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     align-items: center;
-    gap: var(--space-6);
   }
 
   .copy {
@@ -268,482 +199,33 @@ const also = [
     color: var(--text);
   }
 
-  .visual {
+  /* The demos stand on the same line across a row, whatever the text above */
+  .demo {
     margin-block-start: auto;
     min-width: 0;
   }
 
-  /* ---- quick connect ---- */
-  .targets {
-    display: grid;
-    gap: var(--space-2);
-  }
-
-  .targets li {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    min-width: 0;
-    padding: 0.6rem 0.9rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    background: var(--bg);
-    color: var(--text-3);
-    font-size: 0.875rem;
-  }
-
-  .targets code {
-    flex: 0 1 auto;
-    min-width: 0;
-    overflow: hidden;
-    color: var(--text);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .targets svg {
-    flex: none;
-    color: var(--accent-text);
-  }
-
-  .targets span {
-    flex: 1 1 auto;
-    min-width: 6rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  /* ---- jump chain ---- */
-  /* A path top to bottom: the tile is narrow, and a row of three would wrap */
-  .chain {
-    display: grid;
-    justify-items: start;
-  }
-
-  .node {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: 0.45rem 0.8rem;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-md);
-    background: var(--bg);
-    color: var(--text);
-    font-size: 0.875rem;
-    white-space: nowrap;
-  }
-
-  .node svg {
-    color: var(--accent-text);
-  }
-
-  .node-end {
-    border-color: oklch(0.66 0.16 252 / 0.5);
-  }
-
-  .link {
-    width: 1px;
-    height: 0.9rem;
-    margin-inline-start: 1.25rem;
-    background: linear-gradient(180deg, var(--line-strong), var(--accent));
-  }
-
-  /* ---- sftp transfer ---- */
-  .transfer {
-    display: grid;
-    gap: var(--space-3);
-    padding: var(--space-4);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    background: var(--bg);
-    font-size: 0.875rem;
-  }
-
-  .transfer-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-1) var(--space-3);
-  }
-
-  .file {
-    color: var(--text);
-    font-family: var(--font-mono);
-  }
-
-  .route {
-    color: var(--text-3);
-  }
-
-  .bar {
-    height: 6px;
-    overflow: hidden;
-    border-radius: 999px;
-    background: var(--surface-3);
-  }
-
-  .fill {
-    display: block;
-    width: 68%;
-    height: 100%;
-    border-radius: inherit;
-    background: var(--accent);
-  }
-
-  .transfer-foot {
-    display: flex;
-    justify-content: space-between;
-    color: var(--text-2);
-  }
-
-  .cancel {
-    color: var(--text-3);
-  }
-
-  /* ---- port forward ---- */
-  .route-card {
-    display: grid;
-    justify-items: start;
-    gap: var(--space-3);
-    padding: var(--space-4);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    background: var(--bg);
-    font-size: 0.875rem;
-  }
-
-  .route-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
-  }
-
-  .route-row code {
-    color: var(--text);
-    font-size: 0.8125rem;
-  }
-
-  .route-row svg {
-    flex: none;
-    color: var(--accent-text);
-  }
-
-  .running {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: 0.15rem 0.6rem;
-    border-radius: 999px;
-    background: var(--success-soft);
-    color: var(--success);
-    font-size: 0.8125rem;
-    font-weight: 600;
-  }
-
-  .running i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--success);
-  }
-
-  /* ---- notes ---- */
-  .note {
-    display: grid;
-    gap: var(--space-3);
-    padding: var(--space-4);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    background: var(--bg);
-  }
-
-  .note-title {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    color: var(--text);
-    font-weight: 600;
-  }
-
-  .note-title svg {
-    color: var(--warn);
-  }
-
-  .note-tags {
-    display: flex;
-    gap: var(--space-2);
-    color: var(--accent-text);
-    font-size: 0.8125rem;
-  }
-
-  .note-code {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    padding: 0.6rem 0.8rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background: oklch(0.13 0.012 260);
-    font-size: 0.8125rem;
-  }
-
-  .note-code code {
-    overflow: hidden;
-    color: var(--text);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .run {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    gap: var(--space-1);
-    padding: 0.2rem 0.6rem;
-    border-radius: var(--radius-sm);
-    background: var(--accent-soft);
-    color: var(--accent-text);
-    font-size: 0.8125rem;
-    font-weight: 600;
-  }
-
-  /* ---- split panes ---- */
-  .panes {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2px;
-    padding: 2px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    background: var(--line);
-  }
-
-  .pane {
-    display: grid;
-    align-content: start;
-    gap: var(--space-2);
-    min-width: 0;
-    min-height: 5.5rem;
-    padding: var(--space-3);
-    border-radius: calc(var(--radius-md) - 2px);
-    background: oklch(0.13 0.012 260);
-    font-size: 0.8125rem;
-  }
-
-  .pane:first-child {
-    border-start-end-radius: 0;
-    border-end-end-radius: 0;
-  }
-
-  .pane:last-child {
-    border-start-start-radius: 0;
-    border-end-start-radius: 0;
-  }
-
-  .pane-focus {
-    outline: 1px solid oklch(0.66 0.16 252 / 0.6);
-    outline-offset: -1px;
-  }
-
-  .pane-host {
-    color: var(--text-3);
-    font-size: 0.75rem;
-  }
-
-  .pane code {
-    overflow: hidden;
-    color: var(--text);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  /* ---- keys ---- */
-  .steps {
-    display: grid;
-    gap: var(--space-2);
-  }
-
-  .steps li {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    min-width: 0;
-    padding: 0.55rem 0.9rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    background: var(--bg);
-    color: var(--text-2);
-    font-size: 0.875rem;
-  }
-
-  .steps svg {
-    flex: none;
-    color: var(--accent-text);
-  }
-
-  .steps code {
-    overflow: hidden;
-    color: var(--text);
-    font-size: 0.8125rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .steps .step-done svg {
-    color: var(--success);
-  }
-
-  /* ---- suggestions and notices ---- */
-  .suggest {
-    display: grid;
-    gap: var(--space-2);
-  }
-
-  .prompt {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-2);
-    min-width: 0;
-    padding: 0.6rem 0.8rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    background: oklch(0.13 0.012 260);
-    font-size: 0.8125rem;
-  }
-
-  .ps {
-    color: var(--success);
-    font-family: var(--font-mono);
-  }
-
-  .prompt code {
-    overflow: hidden;
-    color: var(--text);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .ghost-text {
-    color: var(--text-3);
-  }
-
-  .notice {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: 0.55rem 0.8rem;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-md);
-    background: var(--surface-2);
-    color: var(--text-2);
-    font-size: 0.8125rem;
-  }
-
-  .notice svg {
-    flex: none;
-    color: var(--accent-text);
-  }
-
-  .notice span {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .notice b {
-    flex: none;
-    color: var(--accent-text);
-    font-weight: 600;
-  }
-
-  /* ---- secrets ---- */
-  .secrets {
-    display: grid;
-    gap: var(--space-4);
+  .tile-secrets .demo {
     margin: 0;
   }
 
   .stores {
     display: grid;
-    gap: var(--space-2);
+    gap: var(--space-1);
+    margin-block: var(--space-2);
+    color: var(--text);
+    font-size: 0.875rem;
   }
 
   .stores li {
     display: flex;
     align-items: center;
-    gap: var(--space-3);
-    padding: 0.55rem 0.9rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    background: var(--bg);
-    color: var(--text-2);
-    font-size: 0.875rem;
+    gap: var(--space-2);
   }
 
   .stores svg {
+    flex: none;
     color: var(--success);
-  }
-
-  .hostkey {
-    display: grid;
-    gap: var(--space-3);
-    padding: var(--space-4);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-md);
-    background: var(--surface-2);
-    font-size: 0.875rem;
-  }
-
-  .hostkey-title {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    color: var(--text);
-    font-weight: 600;
-  }
-
-  .hostkey-title svg {
-    color: var(--warn);
-  }
-
-  .hostkey p {
-    color: var(--text-2);
-  }
-
-  .hostkey code {
-    color: var(--text);
-  }
-
-  .fingerprint {
-    padding: 0.55rem 0.75rem;
-    border-radius: var(--radius-sm);
-    background: var(--bg);
-    font-size: 0.8125rem;
-  }
-
-  .hostkey-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: var(--space-3);
-    font-size: 0.8125rem;
-    font-weight: 600;
-  }
-
-  .ghost,
-  .primary {
-    padding: 0.4rem 0.85rem;
-    border-radius: var(--radius-sm);
-  }
-
-  .ghost {
-    color: var(--text-2);
-  }
-
-  .primary {
-    background: var(--accent-fill);
-    color: #fff;
   }
 
   /* ---- also ---- */
@@ -776,23 +258,12 @@ const also = [
   }
 
   @media (max-width: 62rem) {
-    .tile-jump,
-    .tile-sftp,
-    .tile-fwd,
-    .tile-notes,
-    .tile-split,
-    .tile-keys {
+    .tile {
       grid-column: span 3;
     }
 
-    /* Seven small tiles leave one over in a two column grid: give it the row */
-    .tile-quick,
-    .tile-suggest {
+    .tile-wide {
       grid-column: span 6;
-    }
-
-    .tile-secrets {
-      grid-template-columns: minmax(0, 1fr);
     }
   }
 
@@ -801,16 +272,13 @@ const also = [
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .tile-quick,
-    .tile-jump,
-    .tile-sftp,
-    .tile-fwd,
-    .tile-notes,
-    .tile-split,
-    .tile-keys,
-    .tile-suggest,
-    .tile-secrets {
+    .tile,
+    .tile-wide {
       grid-column: auto;
+    }
+
+    .tile-secrets {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

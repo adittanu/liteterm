@@ -3,15 +3,18 @@ import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
 import Features from '../components/Features.astro';
+import Look from '../components/Look.astro';
 import Compare from '../components/Compare.astro';
 import Platforms from '../components/Platforms.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import Footer from '../components/Footer.astro';
+import Palette from '../components/demos/Palette';
+import '../components/demos/demos.css';
 
 const title = 'LiteTerm: lightweight SSH client for Windows, macOS and Linux';
 const description =
-  'A small, free and open source SSH client for Windows, macOS and Linux: terminal, SFTP, port forwarding and notes in one window. A Termius alternative.';
+  'A small, native, free and open source SSH client for Windows, macOS and Linux: terminal, SFTP, port forwarding and notes in one window. A Termius alternative.';
 ---
 
 <Layout title={title} description={description}>
@@ -19,10 +22,12 @@ const description =
   <main id="main">
     <Hero />
     <Features />
+    <Look />
     <Compare />
     <Platforms />
     <Faq />
     <Cta />
   </main>
   <Footer />
+  <Palette client:idle />
 </Layout>
