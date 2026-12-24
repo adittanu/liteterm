@@ -6,7 +6,8 @@
 # BASE_PATH (/).
 #
 # The download buttons read the latest GitHub release while the page builds, so
-# a published release triggers a rebuild too.
+# a release rebuilds it too: release.yml starts this workflow when it publishes,
+# and a release published by hand triggers it by itself.
 name: Site
 
 on:
